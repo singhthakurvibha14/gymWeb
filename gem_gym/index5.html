@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Action Freak Fitness | Chaitanya City</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Kanit:wght@300;600;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff0000;
+            --dark-bg: #000000;
+            --card-bg: #111111;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--white);
+            scroll-behavior: smooth;
+        }
+
+        /* --- Header / Hero --- */
+        header {
+            height: 100vh;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,1)), 
+                        url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(4rem, 15vw, 10rem);
+            line-height: 0.9;
+            letter-spacing: 2px;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+
+        header h1 span {
+            color: var(--primary);
+            display: block;
+        }
+
+        .opening-tag {
+            background: var(--primary);
+            padding: 5px 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .location-info {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #bbb;
+        }
+
+        /* --- Offers / Pricing --- */
+        .section { padding: 80px 5%; text-align: center; }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            margin-bottom: 50px;
+            letter-spacing: 2px;
+        }
+
+        .pricing-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .price-card {
+            background: var(--card-bg);
+            padding: 50px 30px;
+            transition: 0.4s;
+            position: relative;
+            border-radius: 4px;
+        }
+
+        .price-card:hover {
+            transform: translateY(-15px);
+            background: #1a1a1a;
+        }
+
+        .price-card.featured {
+            background: #1a1a1a;
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.15);
+        }
+
+        .price-card h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .price-card .amount {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .price-card ul {
+            list-style: none;
+            margin-bottom: 30px;
+            color: #999;
+        }
+
+        .price-card ul li { margin-bottom: 10px; }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            padding: 18px 45px;
+            background: var(--white);
+            color: var(--dark-bg);
+            text-decoration: none;
+            font-weight: 900;
+            text-transform: uppercase;
+            font-size: 1rem;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-red { background: var(--primary); color: var(--white); }
+
+        /* --- Contact --- */
+        .contact-box {
+            background: var(--card-bg);
+            padding: 60px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            text-align: left;
+            margin-top: 50px;
+            border-radius: 10px;
+        }
+
+        .contact-info { flex: 1; min-width: 300px; }
+        .contact-info h2 { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; margin-bottom: 20px; }
+        .contact-info p { font-size: 1.2rem; margin-bottom: 15px; color: #ccc; }
+        .contact-info span { color: var(--primary); font-weight: bold; }
+
+        .map { flex: 1; min-width: 300px; height: 300px; background: #222; border-radius: 10px; }
+
+        footer {
+            padding: 40px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #555;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 768px) {
+            header h1 { font-size: 4rem; }
+            .section-title { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="opening-tag">Grand Opening: 15 March 2026</div>
+        <h1>ACTION <span>FREAK</span></h1>
+        <p class="location-info">Chaggar Farm, Chaitanya City</p>
+        <a href="#offers" class="btn" style="margin-top: 40px;">Claim Opening Offer</a>
+    </header>
+
+    <section class="section" id="offers">
+        <h2 class="section-title">Membership Plans</h2>
+        <div class="pricing-container">
+            <div class="price-card">
+                <h3>Monthly</h3>
+                <div class="amount">₹1,000</div>
+                <ul>
+                    <li>Full Gym Access</li>
+                    <li>General Coaching</li>
+                    <li>Steam Bath (1/wk)</li>
+                </ul>
+                <a href="#contact" class="btn">Join Now</a>
+            </div>
+            <div class="price-card featured">
+                <div style="color: var(--primary); font-weight: bold; margin-bottom: 10px;">MOST POPULAR</div>
+                <h3>3 Months</h3>
+                <div class="amount">₹2,500</div>
+                <ul>
+                    <li>Everything in Monthly</li>
+                    <li>Personalized Workout Plan</li>
+                    <li>Diet Consultation</li>
+                </ul>
+                <a href="#contact" class="btn btn-red">Best Value</a>
+            </div>
+            <div class="price-card">
+                <h3>Annual</h3>
+                <div class="amount">₹8,000</div>
+                <ul>
+                    <li>12 Months Access</li>
+                    <li>Free Gym Bag & T-shirt</li>
+                    <li>Priority Trainer Support</li>
+                </ul>
+                <a href="#contact" class="btn">Save Big</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact" style="background-color: #050505;">
+        <div class="contact-box">
+            <div class="contact-info">
+                <h2>FIND US HERE</h2>
+                <p>📍 Chaggar Farm, Chaitanya City, Bhopal</p>
+                <p>📞 <span>+91 9XXXX XXXXX</span> (Edit Your Number)</p>
+                <p>📸 Instagram: <span>@ActionFreakFitness</span></p>
+                <p style="margin-top: 20px; font-size: 0.9rem; color: #666;">Contact us now for early-bird registration discounts!</p>
+            </div>
+            <div class="map">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d117320.136653284!2d77.332021!3d23.235941!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x397c428f8f7ca809%3A0x21ec37311746973c!2sBhopal%2C%20Madhya%20Pradesh!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                    width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 ACTION FREAK FITNESS CLUB | NO EXCUSES ONLY RESULTS</p>
+    </footer>
+
+</body>
+</html>

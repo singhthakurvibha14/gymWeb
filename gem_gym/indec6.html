@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Action Freak Fitness Club | Chaitanya City</title>
+    <style>
+        /* Exact same simple style from the first version */
+        body { 
+            font-family: Arial, Helvetica, sans-serif; 
+            margin: 0; 
+            text-align: center; 
+            background: #111; 
+            color: white; 
+            line-height: 1.6;
+        }
+
+        /* Hero Header with Background */
+        header { 
+            padding: 100px 20px; 
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80'); 
+            background-size: cover; 
+            background-position: center;
+        }
+
+        h1 { font-size: 3.5rem; margin: 0; color: white; letter-spacing: 2px; }
+        .location { font-size: 1.2rem; color: #ff4500; font-weight: bold; margin-top: 10px; }
+        .opening { font-size: 1.1rem; color: #ccc; margin-bottom: 30px; }
+
+        /* Simple Red Button */
+        .btn { 
+            background: #ff4500; 
+            color: white; 
+            padding: 15px 30px; 
+            text-decoration: none; 
+            border-radius: 5px; 
+            font-weight: bold; 
+            display: inline-block;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+        .btn:hover { background: #e03d00; }
+
+        section { padding: 60px 20px; }
+        h2 { font-size: 2.5rem; margin-bottom: 40px; }
+
+        /* Offers/Plans Grid */
+        .plans { 
+            display: flex; 
+            justify-content: center; 
+            gap: 20px; 
+            flex-wrap: wrap; 
+            max-width: 1100px; 
+            margin: 0 auto;
+        }
+        .card { 
+            background: #222; 
+            padding: 40px 20px; 
+            width: 280px; 
+            border-radius: 10px; 
+            transition: 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); background: #2a2a2a; }
+        .card h3 { color: #ff4500; font-size: 1.8rem; margin-top: 0; }
+        .price { font-size: 2rem; font-weight: bold; margin: 15px 0; }
+        .card ul { list-style: none; padding: 0; color: #bbb; }
+        .card li { margin-bottom: 10px; }
+
+        /* Contact Section */
+        #contact { background: #000; }
+        .contact-info { font-size: 1.2rem; color: #ccc; }
+        .highlight { color: #ff4500; font-weight: bold; }
+
+        footer { padding: 30px; background: #111; font-size: 0.9rem; color: #666; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ACTION FREAK <span style="color: #ff4500;">FITNESS CLUB</span></h1>
+        <div class="location">📍 Chaggar Farm, Chaitanya City</div>
+        <p class="opening">Grand Opening: 15 March 2026</p>
+        <a href="#plans" class="btn">SEE OPENING OFFERS</a>
+    </header>
+
+    <section id="why">
+        <h2>Kyun Join Karein?</h2>
+        <p style="max-width: 700px; margin: 0 auto; color: #bbb; font-size: 1.1rem;">
+            Best Equipment | Certified Trainers | No Entry Fee (Pre-booking) | Heavy Transformation Plans
+        </p>
+    </section>
+
+    <section id="plans">
+        <h2>Fees & Plans</h2>
+        <div class="plans">
+            <div class="card">
+                <h3>Monthly</h3>
+                <div class="price">₹1000</div>
+                <ul>
+                    <li>Full Gym Access</li>
+                    <li>General Training</li>
+                    <li>Changing Room</li>
+                </ul>
+            </div>
+            <div class="card" style="border: 2px solid #ff4500;">
+                <h3>3 Months</h3>
+                <div class="price">₹2500</div>
+                <p style="color: #ff4500; font-weight: bold;">Most Popular</p>
+                <ul>
+                    <li>Save ₹500/-</li>
+                    <li>Diet Chart Support</li>
+                    <li>Cardio + Strength</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Annual</h3>
+                <div class="price">₹8000</div>
+                <ul>
+                    <li>Massive Savings</li>
+                    <li>Free Gym Bag/T-shirt</li>
+                    <li>Personal Mentor</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Humein Contact Karein</h2>
+        <div class="contact-info">
+            <p>Phone: <span class="highlight">+91 9XXXX XXXXX</span> (Edit Here)</p>
+            <p>Address: <span class="highlight">Chaggar Farm, Chaitanya City</span></p>
+            <p>Instagram: <span class="highlight">@ActionFreakFitness</span></p>
+        </div>
+        <a href="https://wa.me/919XXXXXXXXX" class="btn" style="background: #25D366; margin-top: 20px;">WhatsApp For Booking</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Action Freak Fitness Club. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

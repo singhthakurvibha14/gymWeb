@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Action Freak Fitness Club</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#0f0f0f;color:#fff;scroll-behavior:smooth}
+header{background:#111;padding:20px 10%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000}
+header h1{color:#ff3c00}
+nav a{color:#fff;text-decoration:none;margin-left:20px;font-weight:500}
+nav a:hover{color:#ff3c00}
+section{padding:70px 10%}
+.section-title{text-align:center;margin-bottom:40px;font-size:32px;color:#ff3c00}
+.btn{padding:12px 25px;background:#ff3c00;border:none;color:#fff;border-radius:6px;cursor:pointer;font-weight:600}
+.btn:hover{background:#e63200}
+.hero{height:90vh;display:flex;justify-content:center;align-items:center;text-align:center;background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),url('https://images.unsplash.com/photo-1558611848-73f7eb4001a1');background-size:cover}
+.hero h2{font-size:48px}
+.services,.pricing{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.card,.price-card{background:#1c1c1c;padding:25px;width:280px;border-radius:10px;text-align:center;transition:.3s}
+.card:hover,.price-card:hover{transform:translateY(-8px)}
+.price-card{border:2px solid #ff3c00}
+.gallery{display:flex;gap:15px;flex-wrap:wrap;justify-content:center}
+.gallery img{width:300px;height:200px;object-fit:cover;border-radius:10px}
+form{max-width:600px;margin:auto;display:flex;flex-direction:column;gap:15px}
+input,textarea,select{padding:10px;border-radius:5px;border:none}
+textarea{resize:none;height:100px}
+.dashboard{display:none;margin-top:30px}
+.table{width:100%;border-collapse:collapse}
+.table th,.table td{border:1px solid #333;padding:8px;text-align:center}
+.table th{background:#222}
+footer{text-align:center;padding:20px;background:#111;margin-top:40px}
+.whatsapp-btn{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;padding:15px 20px;border-radius:50px;text-decoration:none;font-weight:bold}
+@media(max-width:768px){.hero h2{font-size:32px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Action Freak Fitness Club</h1>
+<nav>
+<a href="#">Home</a>
+<a href="#services">Services</a>
+<a href="#pricing">Pricing</a>
+<a href="#membership">Membership</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<div>
+<h2>Transform Your Body</h2>
+<p>Join us at Chaggar Farm, Chitnya City</p>
+<button class="btn" onclick="scrollToMembership()">Join Now</button>
+</div>
+</section>
+
+<section id="services">
+<h2 class="section-title">Our Services</h2>
+<div class="services">
+<div class="card"><h3>Personal Training</h3><p>Certified expert trainers.</p></div>
+<div class="card"><h3>Cardio Training</h3><p>Advanced cardio machines.</p></div>
+<div class="card"><h3>Weight Training</h3><p>Modern strength equipment.</p></div>
+</div>
+</section>
+
+<section id="gallery">
+<h2 class="section-title">Gym Gallery</h2>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e">
+<img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f">
+<img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61">
+</div>
+</section>
+
+<section id="pricing">
+<h2 class="section-title">Membership Plans</h2>
+<div class="pricing">
+<div class="price-card"><h3>Basic</h3><p>₹999 / Month</p></div>
+<div class="price-card"><h3>Standard</h3><p>₹1999 / Month</p></div>
+<div class="price-card"><h3>Premium</h3><p>₹2999 / Month</p></div>
+</div>
+</section>
+
+<section id="membership">
+<h2 class="section-title">Online Membership Registration</h2>
+<form onsubmit="return registerMember()">
+<input type="text" id="mName" placeholder="Full Name" required>
+<input type="tel" id="mPhone" placeholder="Phone Number" required>
+<select id="mPlan" required>
+<option value="">Select Plan</option>
+<option>Basic - ₹999</option>
+<option>Standard - ₹1999</option>
+<option>Premium - ₹2999</option>
+</select>
+<button class="btn">Register</button>
+</form>
+</section>
+
+<section id="contact">
+<h2 class="section-title">Contact Us</h2>
+<p style="text-align:center;margin-bottom:20px">📍 Chaggar Farm, Chitnya City</p>
+<form onsubmit="return saveMessage()">
+<input type="text" id="cName" placeholder="Your Name" required>
+<input type="email" id="cEmail" placeholder="Your Email" required>
+<textarea id="cMsg" placeholder="Your Message" required></textarea>
+<button class="btn">Send Message</button>
+</form>
+</section>
+
+<section id="admin" style="background:#111">
+<h2 class="section-title">Admin Dashboard</h2>
+<div style="text-align:center;margin-bottom:20px">
+<input type="password" id="adminPass" placeholder="Enter Admin Password">
+<button class="btn" onclick="adminLogin()">Login</button>
+</div>
+
+<div class="dashboard" id="dashboard">
+<h3 style="text-align:center;margin-bottom:20px">Registered Members</h3>
+<table class="table" id="memberTable">
+<tr><th>Name</th><th>Phone</th><th>Plan</th><th>Delete</th></tr>
+</table>
+
+<h3 style="text-align:center;margin:30px 0 20px">Contact Messages</h3>
+<table class="table" id="messageTable">
+<tr><th>Name</th><th>Email</th><th>Message</th><th>Delete</th></tr>
+</table>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Action Freak Fitness Club. All Rights Reserved.</p>
+</footer>
+
+<a href="https://wa.me/919876543210" target="_blank" class="whatsapp-btn">WhatsApp</a>
+
+<script>
+function scrollToMembership(){document.getElementById('membership').scrollIntoView({behavior:'smooth'})}
+
+function registerMember(){
+const name=document.getElementById('mName').value;
+const phone=document.getElementById('mPhone').value;
+const plan=document.getElementById('mPlan').value;
+let members=JSON.parse(localStorage.getItem('members'))||[];
+members.push({name,phone,plan});
+localStorage.setItem('members',JSON.stringify(members));
+alert('Member Registered Successfully');
+document.querySelector('#membership form').reset();
+return false}
+
+function saveMessage(){
+const name=document.getElementById('cName').value;
+const email=document.getElementById('cEmail').value;
+const msg=document.getElementById('cMsg').value;
+let messages=JSON.parse(localStorage.getItem('messages'))||[];
+messages.push({name,email,msg});
+localStorage.setItem('messages',JSON.stringify(messages));
+alert('Message Sent Successfully');
+document.querySelector('#contact form').reset();
+return false}
+
+function adminLogin(){
+const pass=document.getElementById('adminPass').value;
+if(pass==='admin123'){document.getElementById('dashboard').style.display='block';loadData()}else{alert('Wrong Password')}}
+
+function loadData(){
+let members=JSON.parse(localStorage.getItem('members'))||[];
+let messages=JSON.parse(localStorage.getItem('messages'))||[];
+
+const memberTable=document.getElementById('memberTable');
+memberTable.innerHTML='<tr><th>Name</th><th>Phone</th><th>Plan</th><th>Delete</th></tr>';
+members.forEach((m,i)=>{memberTable.innerHTML+=`<tr><td>${m.name}</td><td>${m.phone}</td><td>${m.plan}</td><td><button onclick="deleteMember(${i})">X</button></td></tr>`});
+
+const messageTable=document.getElementById('messageTable');
+messageTable.innerHTML='<tr><th>Name</th><th>Email</th><th>Message</th><th>Delete</th></tr>';
+messages.forEach((m,i)=>{messageTable.innerHTML+=`<tr><td>${m.name}</td><td>${m.email}</td><td>${m.msg}</td><td><button onclick="deleteMessage(${i})">X</button></td></tr>`});}
+
+function deleteMember(i){let members=JSON.parse(localStorage.getItem('members'))||[];members.splice(i,1);localStorage.setItem('members',JSON.stringify(members));loadData()}
+function deleteMessage(i){let messages=JSON.parse(localStorage.getItem('messages'))||[];messages.splice(i,1);localStorage.setItem('messages',JSON.stringify(messages));loadData()}
+</script>
+
+</body>
+</html>

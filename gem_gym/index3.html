@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Action Freak Fitness Club | Chaitanya City | Be A Freak</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent-crimson: #c41e3a; /* Deep, rich red */
+            --bg-dark: #050505; /* Near black */
+            --bg-card: #0f0f0f;
+            --text-main: #f5f5f5;
+            --text-muted: #888;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Sophisticated Hero Header */
+        header {
+            height: 100vh;
+            /* Multi-layer background: Radial Gradient on top, Image bottom */
+            background: 
+                radial-gradient(circle at center, rgba(0,0,0,0.1) 0%, rgba(5,5,5,0.95) 80%),
+                url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-text {
+            animation: fadeInUp 1.2s ease-out;
+            max-width: 900px;
+        }
+
+        .hero-text p.tagline {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            font-size: 1rem;
+            color: var(--accent-crimson);
+            margin-bottom: 20px;
+        }
+
+        .hero-text h1 {
+            font-family: 'Anton', sans-serif; /* Aggressive but clean font */
+            font-size: 6.5rem;
+            line-height: 0.95;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+        }
+
+        .location-tag {
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            color: #ccc;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+
+        /* Clean, Non-Glow Button */
+        .btn-join {
+            margin-top: 50px;
+            padding: 18px 50px;
+            background: #fff;
+            color: #000;
+            text-decoration: none;
+            font-weight: 900;
+            border-radius: 2px; /* Sharp edges for premium look */
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            transition: 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-join:hover {
+            background: var(--accent-crimson);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* Info Section - Clean Layout */
+        .info-section {
+            padding: 120px 20px;
+            text-align: center;
+            background: #080808;
+        }
+
+        .section-title {
+            font-family: 'Anton', sans-serif;
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            margin-bottom: 60px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .info-card {
+            background: var(--bg-card);
+            padding: 50px 30px;
+            border-radius: 5px;
+            transition: 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #1a1a1a;
+        }
+
+        .info-card:hover {
+            background: #151515;
+            transform: scale(1.02);
+            border-color: rgba(196, 30, 58, 0.4);
+        }
+
+        .info-card h3 {
+            font-family: 'Anton', sans-serif;
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .info-card p {
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* NEW Section: Photo Gallery Placeholder */
+        .gallery-preview {
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 50px;
+            height: 400px;
+        }
+
+        .gallery-item {
+            background: #111;
+            border: 1px solid #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
+
+        /* Contact Section with MAP */
+        #contact {
+            padding: 120px 20px;
+            background: #000;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+
+        .contact-details { max-width: 400px; }
+        .contact-details p { font-size: 1.4rem; margin-bottom: 20px; }
+        .contact-details span { color: var(--accent-crimson); font-weight: bold; }
+
+        .map-container {
+            width: 500px;
+            height: 350px;
+            border: 1px solid #222;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile View (Critical) */
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 3rem; }
+            .section-title { font-size: 2.5rem; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); height: auto; }
+            .gallery-item:first-child { grid-column: span 2; grid-row: span 1; height: 200px; }
+            .map-container { width: 100%; height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="hero-text">
+            <p class="tagline">Be a freak. Build the beast.</p>
+            <h1>ACTION FREAK</h1>
+            <p class="location-tag">Chaggar Farm, Chaitanya City</p>
+        </div>
+        <a href="#contact" class="btn-join">Get Free Trial</a>
+        <p style="margin-top: 30px; font-weight:bold; letter-spacing:3px; color:rgba(255,255,255,0.4);">OPENING 15 MARCH 2026</p>
+    </header>
+
+    <section class="info-section">
+        <h2 class="section-title">WHY YOU BELONG HERE</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>ELITE EQUIPMENT</h3>
+                <p>Latest hammer strength and cardio tech. Built for results.</p>
+            </div>
+            <div class="info-card">
+                <h3>FREAK TRAINERS</h3>
+                <p>Not just coaches. Transformation specialists who push you.</p>
+            </div>
+            <div class="info-card">
+                <h3>FUEL THE CLAN</h3>
+                <p>On-site nutrition and customized performance diet plans.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="gallery-preview">
+        <h2 class="section-title">INSIDE THE HUB</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">PHOTO 1 (Coming Soon)</div>
+            <div class="gallery-item">PHOTO 2</div>
+            <div class="gallery-item">PHOTO 3</div>
+            <div class="gallery-item">PHOTO 4</div>
+            <div class="gallery-item">PHOTO 5</div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-details">
+            <h2 class="section-title" style="margin-bottom:30px;">VISIT THE FREAK HUB</h2>
+            <p>📍 Chaggar Farm, Chaitanya City</p>
+            <p>📞 <span>+91 9XXXX XXXXX</span> (Edit Here)</p>
+            <p style="color: var(--text-muted); font-size: 1.1rem;">Follow: @ActionFreakFitness</p>
+        </div>
+        <div class="map-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d117364.51528628005!2d77.33230877995166!3d23.1832811352485!2m3!1f0!2f0!3f0!3m2!1i1024!2i1128!4m5!3sChaitanya%20City!4m3!3m2!1d23.18!2d77.4!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <footer style="padding: 40px; text-align: center; background: #000; color: #444; border-top: 1px solid #111;">
+        <p>&copy; 2026 Action Freak Fitness Club. Fuelled by Ambition.</p>
+    </footer>
+
+</body>
+</html>

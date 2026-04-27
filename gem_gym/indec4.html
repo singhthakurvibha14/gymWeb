@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Action Freak Fitness Club | Chaitanya City</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff1f1f;
+            --bg: #050505;
+            --glass: rgba(255, 255, 255, 0.05);
+            --text: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Nav Bar - Clean & Floating */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 8%;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .logo { font-family: 'Anton', sans-serif; font-size: 1.8rem; letter-spacing: 1px; color: var(--primary); }
+
+        /* Hero Section - High Impact */
+        header {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(5,5,5,1)), 
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 0 20px;
+        }
+
+        header h1 {
+            font-family: 'Anton', sans-serif;
+            font-size: clamp(3.5rem, 10vw, 8rem); /* Responsive size */
+            line-height: 0.9;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: -2px;
+        }
+
+        header h1 span { color: var(--primary); text-shadow: 0 0 30px rgba(255, 31, 31, 0.3); }
+
+        .location-box {
+            font-weight: 800; text-transform: uppercase; letter-spacing: 4px;
+            font-size: 0.9rem; color: #aaa; margin-bottom: 40px;
+        }
+
+        /* Modern Button */
+        .btn {
+            background: var(--primary); color: white;
+            padding: 20px 50px; text-decoration: none;
+            font-weight: 800; text-transform: uppercase;
+            border-radius: 4px; transition: 0.4s;
+            box-shadow: 0 10px 20px rgba(255, 31, 31, 0.2);
+        }
+
+        .btn:hover { background: #fff; color: #000; transform: translateY(-5px); box-shadow: 0 15px 30px rgba(255, 255, 255, 0.2); }
+
+        /* Content Sections */
+        .section { padding: 100px 8%; text-align: center; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px; margin-top: 60px;
+        }
+
+        .card {
+            background: var(--glass);
+            padding: 60px 40px;
+            border-radius: 20px;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover { background: rgba(255, 255, 255, 0.08); transform: translateY(-10px); }
+
+        .card h3 { font-family: 'Anton', sans-serif; font-size: 2rem; margin-bottom: 15px; }
+        .card p { color: #888; font-size: 1.1rem; }
+
+        /* Map Section */
+        .contact-container {
+            display: flex; flex-wrap: wrap; gap: 50px; 
+            background: #0a0a0a; padding: 60px; border-radius: 30px; margin-top: 50px;
+            align-items: center; text-align: left;
+        }
+
+        .map-box { flex: 1; min-width: 300px; height: 350px; border-radius: 20px; overflow: hidden; }
+
+        footer { padding: 50px; text-align: center; border-top: 1px solid #111; color: #444; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            nav { padding: 15px 5%; }
+            .section { padding: 60px 5%; }
+            .contact-container { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">ACTION FREAK</div>
+        <div style="font-weight: 800; font-size: 0.8rem;">EST. 2026</div>
+    </nav>
+
+    <header>
+        <div class="location-box">📍 Chaggar Farm, Chaitanya City</div>
+        <h1>BE A <span>FREAK</span></h1>
+        <p style="font-size: 1.2rem; color: #ccc; margin-bottom: 30px;">Grand Opening: 15th March 2026</p>
+        <a href="#join" class="btn">Start Your Transformation</a>
+    </header>
+
+    <section class="section" id="why">
+        <h2 style="font-family: 'Anton'; font-size: 3.5rem; text-transform: uppercase;">The Freak Standards</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>ELITE GEAR</h3>
+                <p>No generic machines. We use competition-grade equipment for real results.</p>
+            </div>
+            <div class="card">
+                <h3>PRO COACHES</h3>
+                <p>Not just trainers, but mentors who track every rep and every meal.</p>
+            </div>
+            <div class="card">
+                <h3>24/7 VIBE</h3>
+                <p>A high-energy community that pushes you to beat your yesterday.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="join">
+        <div class="contact-container">
+            <div style="flex: 1;">
+                <h2 style="font-family: 'Anton'; font-size: 3rem; margin-bottom: 20px;">VISIT THE CLUB</h2>
+                <p style="font-size: 1.4rem; font-weight: 800; margin-bottom: 10px;">ACTION FREAK FITNESS CLUB</p>
+                <p style="color: #888;">Chaggar Farm, Chaitanya City, Bhopal</p>
+                <p style="color: var(--primary); font-size: 1.5rem; margin-top: 20px; font-weight: 900;">📞 +91 00000 00000</p>
+                <p style="margin-top: 10px; font-weight: bold;">Instagram: @ActionFreakFitness</p>
+            </div>
+            <div class="map-box">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14666.18378516086!2d77.4116!3d23.23!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDEzJzQ4LjAiTiA3N8KwMjQnNDEuOCJF!5e0!3m2!1sen!2sin!4v1700000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Built for the dedicated. © 2026 Action Freak Fitness.</p>
+    </footer>
+
+</body>
+</html>

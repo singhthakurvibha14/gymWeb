@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Action Freak Fitness Club | Chaitanya City</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Montserrat:wght@400;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff0000; /* Action Red */
+            --accent-color: #ffcc00; /* Gold accent */
+            --bg-dark: #0a0a0a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Animated Header Section */
+        header {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.9)), 
+                        url('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 5px solid var(--primary-color);
+        }
+
+        .hero-text {
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        .hero-text h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 5rem;
+            line-height: 1;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 4px 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-text span {
+            color: var(--primary-color);
+        }
+
+        .location-tag {
+            font-size: 1.2rem;
+            margin-top: 15px;
+            letter-spacing: 3px;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        /* Glowing Button */
+        .btn-join {
+            margin-top: 40px;
+            padding: 18px 45px;
+            background: var(--primary-color);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 800;
+            border-radius: 5px;
+            text-transform: uppercase;
+            transition: 0.4s;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+        }
+
+        .btn-join:hover {
+            background: #fff;
+            color: var(--primary-color);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Info Section */
+        .info-section {
+            padding: 100px 20px;
+            text-align: center;
+            background: #111;
+        }
+
+        .info-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 15px;
+            width: 300px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile View */
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 2.8rem; }
+            .location-tag { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="hero-text">
+            <p style="letter-spacing: 5px;">WELCOME TO THE CLAN</p>
+            <h1>ACTION FREAK<br><span>FITNESS CLUB</span></h1>
+            <p class="location-tag">Chaggar Farm, Chaitanya City</p>
+        </div>
+        <a href="#contact" class="btn-join">Get Free Trial</a>
+        <p style="margin-top: 30px; font-weight: bold; color: #aaa;">GRAND OPENING: 15 MARCH 2026</p>
+    </header>
+
+    <section class="info-section">
+        <h2>WHY CHOOSE US?</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>MODERN MACHINES</h3>
+                <p>Latest equipment for maximum gains.</p>
+            </div>
+            <div class="info-card">
+                <h3>EXPERT COACHES</h3>
+                <p>Personalized training plans for every freak.</p>
+            </div>
+            <div class="info-card">
+                <h3>PRO DIET PLANS</h3>
+                <p>Nutrition support to fuel your transformation.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" style="padding: 100px 20px; text-align: center; background: #000;">
+        <h2 style="color: var(--primary-color);">VISIT THE CLUB</h2>
+        <p style="font-size: 1.5rem; margin: 20px 0;">📍 Chaggar Farm, Chaitanya City</p>
+        <p style="font-size: 1.5rem;">📞 Edit Number Here</p>
+        <div style="margin-top: 50px;">
+            <p>Follow the Freak: <strong>@ActionFreakFitness</strong></p>
+        </div>
+    </section>
+
+    <footer style="padding: 30px; text-align: center; background: #050505; color: #444;">
+        <p>&copy; 2026 Action Freak Fitness Club. Built for Champions.</p>
+    </footer>
+
+</body>
+</html>
